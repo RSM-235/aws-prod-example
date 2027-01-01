@@ -54,3 +54,20 @@ Amazon VPC, Subnets, Internet Gateway, Route Tables, EC2, Security Groups, Appli
 - Deploying application on EC2 on port 8000
 - Configuring ALB listener 80 forwarding to target group 8000
 - Health checks and troubleshooting security group rules
+
+## Screenshots
+
+### VPC Subnets
+![VPC Subnets](01-vpc-subnets.jpeg)
+
+### EC2 Instances
+![EC2 Instances](02-ec2-instances.png)
+
+### Target Group Healthy
+![Target Group Healthy](03-target-group-healthy.png)
+
+### Application Load Balancer Active
+![ALB Active](04-alb-active.png)
+
+### Browser Output
+![Browser Output](05-browser-output.png)
