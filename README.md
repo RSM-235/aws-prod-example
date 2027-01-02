@@ -2,7 +2,66 @@
 
 A production-style AWS architecture with a VPC, public and private subnets across two Availability Zones, EC2 instances behind an Application Load Balancer.
 
+## About the Author
+
+**Sarada Maheswari Revunuru**  
+Computer Science and Engineering  
+Nellore, Andhra Pradesh
+
+## My Hands-on Experience
+
+I designed and deployed this AWS architecture myself to understand
+how production web applications work behind a load balancer.
+
+In this project, I created a custom VPC with public and private
+subnets across two Availability Zones, launched EC2 instances in
+private subnets, configured an Application Load Balancer in public
+subnets, and verified healthy targets in the target group.
+
+### What I Learned
+- Why web servers should stay in private subnets
+- How ALB distributes traffic between EC2 instances
+- How target group health checks work
+- How public and private subnets are routed differently
+
+### Challenge I Faced
+My web servers had no public IP because they were in private
+subnets, so direct EC2 Instance Connect was not possible.
+This helped me understand private subnet security in real projects.
+
 ## Architecture
+
+```mermaid
+flowchart TD
+    Internet[Internet / Users] --> ALB[Application Load Balancer]
+
+    subgraph VPC[Custom VPC]
+        subgraph AZ_A[Availability Zone A]
+            PublicA[Public Subnet A<br/>ALB Node]
+            PrivateA[Private Subnet A<br/>EC2 Instance 1]
+        end
+
+        subgraph AZ_B[Availability Zone B]
+            PublicB[Public Subnet B<br/>ALB Node]
+            PrivateB[Private Subnet B<br/>EC2 Instance 2]
+        end
+
+        Admin[Administrator / Bastion<br/>Public Subnet]
+        ASG[Auto Scaling Group<br/>Launch Template]
+        TG[Target Group<br/>Health Checks]
+    end
+
+    ALB --> PublicA
+    ALB --> PublicB
+    PublicA --> TG
+    PublicB --> TG
+    TG --> PrivateA
+    TG --> PrivateB
+    ASG --> PrivateA
+    ASG --> PrivateB
+    Admin -. Secure Access .-> PrivateA
+    Admin -. Secure Access .-> PrivateB
+```
 
 Internet -> Application Load Balancer (HTTP 80) -> Target Group (HTTP 8000) -> EC2 Instance 1 / EC2 Instance 2
 
